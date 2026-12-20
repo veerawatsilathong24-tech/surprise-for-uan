@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffb6c9">
+<title>มีเรื่องจะบอกอ้วน 💗</title>
+<style>
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; display:grid; place-items:center; padding:22px;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; color:#603b4b;
+    background:radial-gradient(circle at 15% 15%,#fff8fb 0 12%,transparent 13%),
+      linear-gradient(135deg,#ffe4ec,#ffd0df 55%,#fce7ff);
+    overflow-x:hidden;
+  }
+  .card{
+    width:min(100%,480px); background:rgba(255,255,255,.88);
+    border:2px solid #fff; border-radius:28px; padding:30px 24px;
+    text-align:center; box-shadow:0 18px 55px #bd6b8b30;
+    position:relative; overflow:hidden;
+  }
+  .top{font-size:42px; margin-bottom:8px}
+  h1{font-size:clamp(26px,7vw,34px); margin:8px 0 12px; color:#d84f7b}
+  p{font-size:17px; line-height:1.8; margin:10px 0}
+  .small{font-size:14px;color:#a56d83}
+  .btn{
+    border:0; border-radius:999px; padding:13px 22px; margin:8px 5px;
+    font-size:16px; font-weight:700; cursor:pointer; transition:transform .15s;
+  }
+  .btn:active{transform:scale(.96)}
+  .primary{background:#f36f9b;color:white;box-shadow:0 7px 18px #f36f9b55}
+  .secondary{background:#fff0f5;color:#b44f73;border:1px solid #ffd0df}
+  .hidden{display:none}
+  .heart{position:fixed;bottom:-30px;pointer-events:none;animation:float 5s linear forwards;opacity:.8}
+  @keyframes float{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+  .result{font-size:22px;color:#d84f7b;font-weight:800;margin-top:16px}
+  .divider{height:1px;background:#f8d6e1;margin:22px 0}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="top" aria-hidden="true">💌🐻</div>
+  <div class="small">ประกาศด่วนจากคนคนหนึ่ง...</div>
+  <h1>อ้วน! มีอะไรจะบอก 😝</h1>
+  <p>ก่อนอื่น ห้ามเพิ่งปิดนะ<br>ใช้เวลาอ่านไม่ถึงหนึ่งนาที<br><b>ไม่มีข้อสอบ ไม่มีเก็บคะแนน</b> สัญญา! 😂</p>
+  <button class="btn primary" id="openBtn">กดเปิดอ่านข้อความ 💗</button>
+
+  <section id="message" class="hidden">
+    <div class="divider"></div>
+    <p>ขอบคุณที่เข้ามาเป็นส่วนหนึ่งในชีวิตนะ<br>
+    เค้าอยากมีอ้วนอยู่ข้าง ๆ ไปนาน ๆ</p>
+    <p>อาจจะมีงอแงบ้าง กวนบ้าง<br>แต่ตั้งใจดูแลความรู้สึกอ้วนจริง ๆ นะ 🥺</p>
+    <div class="divider"></div>
+    <h1>เป็นแฟนกันมั้ยอ้วนนน😝</h1>
+    <p class="small">เลือกคำตอบได้เลย ไม่ว่าคำตอบไหนเค้าก็เคารพนะ 💞</p>
+    <button class="btn primary" id="yesBtn">เป็นสิ 💖</button>
+    <button class="btn secondary" id="thinkBtn">ขอคิดดูก่อน 🙈</button>
+    <div id="answer" class="result" aria-live="polite"></div>
+  </section>
+</main>
+<script>
+  const message=document.getElementById('message');
+  document.getElementById('openBtn').addEventListener('click',()=>{
+    message.classList.remove('hidden');
+    document.getElementById('openBtn').classList.add('hidden');
+    for(let i=0;i<12;i++) setTimeout(makeHeart,i*140);
+  });
+  document.getElementById('yesBtn').addEventListener('click',()=>{
+    document.getElementById('answer').textContent='เย้! งั้นจากนี้ฝากตัวด้วยนะอ้วน 💗🥳';
+    for(let i=0;i<24;i++) setTimeout(makeHeart,i*100);
+  });
+  document.getElementById('thinkBtn').addEventListener('click',()=>{
+    document.getElementById('answer').textContent='ได้เลย เค้ารอคำตอบได้ ค่อย ๆ คิดนะ 🤍';
+  });
+  function makeHeart(){
+    const el=document.createElement('span');
+    el.className='heart'; el.textContent=['💗','💕','💖','✨'][Math.floor(Math.random()*4)];
+    el.style.left=Math.random()*100+'vw'; el.style.fontSize=(18+Math.random()*18)+'px';
+    el.style.animationDuration=(3.5+Math.random()*2)+'s';
+    document.body.appendChild(el); setTimeout(()=>el.remove(),6000);
+  }
+</script>
+</body>
+</html>
